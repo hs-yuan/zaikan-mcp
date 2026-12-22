@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "zaikan": {
+      "url": "https://api.zaikan.design/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer im_live_YOUR_API_KEY"
+      }
+    }
+  }
+}

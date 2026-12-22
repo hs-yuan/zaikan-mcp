@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "zaikan": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://api.zaikan.design/mcp/v1",
+        "--header",
+        "Authorization: Bearer im_live_YOUR_API_KEY"
+      ]
+    }
+  }
+}
