@@ -1,5 +1,7 @@
 # zaikan-mcp
 
+[![zaikan MCP connector](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan/badges/score.svg)](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan)
+
 Remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for **pay-as-you-go AI image generation, image editing, background/watermark removal, and video generation** — no monthly subscription required.
 
 Connect **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, **Cline**, **n8n**, **Dify**, or any Streamable HTTP MCP client straight to [zaikan.design](https://zaikan.design).

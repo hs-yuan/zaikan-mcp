@@ -1,5 +1,7 @@
 # zaikan-mcp
 
+[![zaikan MCP connector](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan/badges/score.svg)](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan)
+
 **再看（zaikan.design）** 的远程 [MCP（Model Context Protocol）](https://modelcontextprotocol.io/) 服务接入文档与配置模板。无需包月订阅，**按实际用量计费**，直接在 **Claude Code、Claude Desktop、Cursor、Windsurf、Cline、Dify、Coze、n8n** 等客户端里生图、改图、抠图、去水印和生成视频。
 
 - **官网与工作台**：https://zaikan.design
