@@ -86,7 +86,7 @@ claude mcp add --transport http zaikan "https://api.zaikan.design/mcp/v1" \
 
 也支持 `X-Api-Key: im_live_你的密钥` 请求头。
 
-## 内置 15 个 MCP 工具
+## 内置 18 个 MCP 工具
 
 ### 查询类工具
 
@@ -98,6 +98,13 @@ claude mcp add --transport http zaikan "https://api.zaikan.design/mcp/v1" \
 | `get_wallet_balance` | 查询充值点数、体验点、总余额和到期时间 |
 | `list_recent_assets` | 列出最近生成的图片/视频资产（`limit`: 1–50） |
 | `get_task_status` | 轮询任务进度、扣退点和临时下载链接（需对应任务权限） |
+| `diagnose_task` | 查询失败/异常任务的已保存结果与恢复建议（仅 `next=revise` 时配合修正后的 `optimize_prompt` 使用，不会自动重提） |
+
+### 提示词优化工具
+
+| 工具名 | 所需权限 | 必填参数 | 说明 |
+| --- | --- | --- | --- |
+| `optimize_prompt` | 对应模型权限 | `model_id` | 先 `mode=quote` 询价，再传 `mode=preview`、`prompt`、`expected_credits` 和唯一 `idempotency_key` 预览；`visuals` 最多 4 张 ≤512px 缩略图 data URL |
 
 ### 上传工具
 
@@ -114,6 +121,7 @@ claude mcp add --transport http zaikan "https://api.zaikan.design/mcp/v1" \
 | `clean_for_listing` | `clean` | `image_url` | 商品图清洗组合（`remove_text`、`remove_watermark`、`bg_white`、`upscale`） |
 | `canvas_clean` | `clean` | `asset_id`、`action` | 抠图、遮罩擦除、去文字、去水印、4 倍放大与去模糊 |
 | `generate_video` | `video` | 报价参数 + `prompt` | 生成 AI 视频（最长 60 秒，视模型而定），支持参考素材与首尾帧 |
+| `upscale_video` | `video` | `video_url`, `resolution`, `expected_credits`, `idempotency_key` | 视频超分（3–180 秒 MP4）。用 `quote_video` 询价 `tool/t09`，默认保留原声。 |
 | `clean_video_watermark` | `video` | `video_url`、`duration_sec` | 视频去水印（≤30 秒，可选归一化 `box: {x, y, w, h}`） |
 
 ## DeepSeek Harness 插件

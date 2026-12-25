@@ -119,7 +119,7 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_wallet_balance","arguments":{}}}'
 ```
 
-## Available MCP tools (15)
+## Available MCP tools (18)
 
 ### Query tools (no extra scope required)
 
@@ -131,6 +131,13 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
 | `get_wallet_balance` | Check paid credits, trial credits, total balance, and expiry |
 | `list_recent_assets` | List recently created image/video assets (`limit`: 1–50) |
 | `get_task_status` | Poll task progress, credit charges/refunds, and temporary download URLs (requires matching task scope) |
+| `diagnose_task` | Check a task for saved outputs and recommended next step (`next=revise` only after fixing issues; no resubmission, requires matching task scope) |
+
+### Draft & prompt preview tool
+
+| Tool | Scope | Required args | Description |
+| --- | --- | --- | --- |
+| `optimize_prompt` | Model scope | `model_id` | Quote with `mode=quote`, then pass `mode=preview`, `prompt`, `expected_credits`, and unique `idempotency_key`. Optional `visuals` accepts up to 4 thumbnails (≤512 px per side) as JPEG/PNG/WebP data URLs. |
 
 ### Upload tool
 
@@ -147,6 +154,7 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
 | `clean_for_listing` | `clean` | `image_url` | Product-listing pipeline (`remove_text`, `remove_watermark`, `bg_white`, `upscale`) |
 | `canvas_clean` | `clean` | `asset_id`, `action` | Background removal, mask erase, text/watermark removal, 4x upscale, and deblur |
 | `generate_video` | `video` | quote params + `prompt` | Generate AI videos (up to 60s depending on model) with optional reference images, videos, audio, or first/last frames |
+| `upscale_video` | `video` | `video_url`, `resolution`, `expected_credits`, `idempotency_key` | Upscale an uploaded 3–180s MP4. Quote `tool/t09` via `quote_video`. Audio is kept by default. |
 | `clean_video_watermark` | `video` | `video_url`, `duration_sec` | Remove watermarks from authorized videos (≤30s; optional normalized `box: {x, y, w, h}`) |
 
 ## DeepSeek Harness plugin
