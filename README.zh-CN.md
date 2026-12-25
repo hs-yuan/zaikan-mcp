@@ -1,7 +1,5 @@
 # zaikan-mcp
 
-[![zaikan MCP connector](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan/badges/score.svg)](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan)
-
 **再看（zaikan.design）** 的远程 [MCP（Model Context Protocol）](https://modelcontextprotocol.io/) 服务接入文档与配置模板。无需包月订阅，**按实际用量计费**，直接在 **Claude Code、Claude Desktop、Cursor、Windsurf、Cline、Dify、Coze、n8n** 等客户端里生图、改图、抠图、去水印和生成视频。
 
 - **官网与工作台**：https://zaikan.design
@@ -9,7 +7,6 @@
 - **MCP 接入地址（Streamable HTTP）**：`https://api.zaikan.design/mcp/v1`
 - **REST API 基址**：`https://api.zaikan.design/v1`
 - **公开在线文档（免鉴权，Agent 可直接抓取）**：https://api.zaikan.design/mcp/docs
-- **完整接入指南**：[中文](./guides/mcp-guide-zh.md) · [English](./guides/mcp-guide-en.md) · [连通性脚本](./examples/curl-quickstart.sh)
 - **English README**: [README.md](./README.md)
 
 > 本仓库仅提供公开接入文档、客户端配置模板和社区收录材料，不包含服务端源码或任何真实密钥。
@@ -89,7 +86,7 @@ claude mcp add --transport http zaikan "https://api.zaikan.design/mcp/v1" \
 
 也支持 `X-Api-Key: im_live_你的密钥` 请求头。
 
-## 内置 14 个 MCP 工具
+## 内置 15 个 MCP 工具
 
 ### 查询类工具
 
@@ -101,6 +98,10 @@ claude mcp add --transport http zaikan "https://api.zaikan.design/mcp/v1" \
 | `get_wallet_balance` | 查询充值点数、体验点、总余额和到期时间 |
 | `list_recent_assets` | 列出最近生成的图片/视频资产（`limit`: 1–50） |
 | `get_task_status` | 轮询任务进度、扣退点和临时下载链接（需对应任务权限） |
+
+### 上传工具
+
+`upload_file` 支持公网 HTTPS 地址 `source_url`，也可通过 `data` 传入 base64 或 data URL。支持 PNG、JPEG、WebP，单张最多 10 MB。文件暂存 2 小时，签名链接有效 5 分钟。先查看 `maxReferenceImages`。例如两张参考图，调用 `quote_image` 或 `quote_video` 时传 `reference_images: 2`，调用 `generate_image` 或 `generate_video` 时传 `reference_images: [front.url, back.url]`。单张生图也可以用 `reference_image_url`，两种写法不能混用。
 
 ### 任务类工具
 

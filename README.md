@@ -11,7 +11,6 @@ Connect **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, **Cline**
 - **MCP Endpoint (Streamable HTTP)**: `https://api.zaikan.design/mcp/v1`
 - **REST API Base**: `https://api.zaikan.design/v1`
 - **Live Agent Docs (no auth)**: https://api.zaikan.design/mcp/docs
-- **Guides**: [English](./guides/mcp-guide-en.md) · [中文](./guides/mcp-guide-zh.md) · [Quickstart script](./examples/curl-quickstart.sh)
 - **Chinese README**: [README.zh-CN.md](./README.zh-CN.md)
 
 > This repository hosts public documentation, client configuration templates, and directory submission materials for the hosted zaikan MCP service. No secrets or application source code live here.
@@ -120,7 +119,7 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_wallet_balance","arguments":{}}}'
 ```
 
-## Available MCP tools (14)
+## Available MCP tools (15)
 
 ### Query tools (no extra scope required)
 
@@ -132,6 +131,10 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
 | `get_wallet_balance` | Check paid credits, trial credits, total balance, and expiry |
 | `list_recent_assets` | List recently created image/video assets (`limit`: 1–50) |
 | `get_task_status` | Poll task progress, credit charges/refunds, and temporary download URLs (requires matching task scope) |
+
+### Upload tool
+
+`upload_file` accepts a public HTTPS `source_url` or base64 / data URL in `data`. Use PNG, JPEG or WebP up to 10 MB. Temporary storage lasts two hours. The signed `url` is valid for five minutes. Check `maxReferenceImages`. For two images, pass `reference_images: 2` to `quote_image` or `quote_video` and `reference_images: [front.url, back.url]` to `generate_image` or `generate_video`. For a single image, `generate_image` also accepts `reference_image_url`. Do not combine the two fields.
 
 ### Task tools
 
