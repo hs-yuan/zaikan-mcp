@@ -1,16 +1,17 @@
 # zaikan-mcp
 
-[![zaikan MCP connector](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan/badges/score.svg)](https://glama.ai/mcp/connectors/design.zaikan.api/zaikan)
+[![zaikan MCP connector](https://glama.ai/mcp/connectors/io.github.hs-yuan/zaikan-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.hs-yuan/zaikan-mcp)
 
 Remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for **pay-as-you-go AI image generation, image editing, background/watermark removal, and video generation** — no monthly subscription required.
 
-Connect **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, **Cline**, **n8n**, **Dify**, or any Streamable HTTP MCP client straight to [zaikan.design](https://zaikan.design).
+Connect **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, **Cline**, **n8n**, **Dify**, or any Streamable HTTP MCP client straight to [zaikan.design](https://www.zaikan.design).
 
-- **Website & Web Studio**: https://zaikan.design
-- **API Keys & Console**: https://zaikan.design/agent
+- **Website & Web Studio**: https://www.zaikan.design
+- **API Keys & Console**: https://www.zaikan.design/agent
 - **MCP Endpoint (Streamable HTTP)**: `https://api.zaikan.design/mcp/v1`
 - **REST API Base**: `https://api.zaikan.design/v1`
 - **Live Agent Docs (no auth)**: https://api.zaikan.design/mcp/docs
+- **Guides**: [English](./guides/mcp-guide-en.md) · [中文](./guides/mcp-guide-zh.md) · [Quickstart script](./examples/curl-quickstart.sh)
 - **Chinese README**: [README.zh-CN.md](./README.zh-CN.md)
 
 > This repository hosts public documentation, client configuration templates, and directory submission materials for the hosted zaikan MCP service. No secrets or application source code live here.
@@ -26,7 +27,7 @@ Connect **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, **Cline**
 
 ## Quick start
 
-1. Create an account at [zaikan.design](https://zaikan.design) and open [zaikan.design/agent](https://zaikan.design/agent).
+1. Create an account at [zaikan.design](https://www.zaikan.design) and open [zaikan.design/agent](https://www.zaikan.design/agent).
 2. Click **New key**, choose **Test (`im_test_...`)** first or **Live (`im_live_...`)**, pick scopes (`clean`, `gen`, `video`), and set a daily cap.
 3. Copy the full secret immediately — it is only shown once.
 4. Add the server to your MCP client below. **Never paste your API key into prompts or URLs.**
@@ -119,9 +120,11 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_wallet_balance","arguments":{}}}'
 ```
 
-## Available MCP tools (18)
+## Zaikan MCP 1.1.0
 
-### Query tools (no extra scope required)
+The full catalog has **20 tools**. Use `tools/list` to discover the tools currently enabled and `list_models` to check available models. The server release is independent of the date-based protocol version negotiated in `initialize`.
+
+### Query tools
 
 | Tool | Description |
 | --- | --- |
@@ -130,18 +133,34 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
 | `quote_video` | Estimate exact credit cost and billing mode (per-clip or per-second) for a video task |
 | `get_wallet_balance` | Check paid credits, trial credits, total balance, and expiry |
 | `list_recent_assets` | List recently created image/video assets (`limit`: 1–50) |
-| `get_task_status` | Poll task progress, credit charges/refunds, and temporary download URLs (requires matching task scope) |
-| `diagnose_task` | Check a task for saved outputs and recommended next step (`next=revise` only after fixing issues; no resubmission, requires matching task scope) |
+| `lookup_task` | Recover a missing `taskId` using the submitting API key and original `idempotency_key`. A null result is inconclusive. |
+| `get_task_status` | Poll the original task with the submitting key and matching scope. Read the actual output version, progress and credit adjustments. |
+| `diagnose_task` | Use the submitting key and original scope to retrieve saved asset IDs, versions and the recommended next step. |
+| `get_asset_version` | Supply an owned image or video’s `asset_id` and `version` to renew its private file link and open the exact version on the canvas. |
 
-### Draft & prompt preview tool
+### Recover a job and continue on the canvas
 
-| Tool | Scope | Required args | Description |
-| --- | --- | --- | --- |
-| `optimize_prompt` | Model scope | `model_id` | Quote with `mode=quote`, then pass `mode=preview`, `prompt`, `expected_credits`, and unique `idempotency_key`. Optional `visuals` accepts up to 4 thumbnails (≤512 px per side) as JPEG/PNG/WebP data URLs. |
+1. Save the unique `idempotency_key` before submitting. If the response is lost, call `lookup_task` with that same key and the original API credential. If `taskId` is null, wait and check again. Never submit another job just to check progress.
+2. Pass `taskId` as `task_id` to `get_task_status` every 10–30 seconds. On failure, call `diagnose_task` before considering a new quote. The original credential must still have the task’s scope.
+3. Keep `asset.id` and `asset.version`, even if `latestVersion` is higher. For saved diagnosis results, take `outputs[i].assetId` and `outputs[i].version`. Use `get_asset_version` with that pair. Keep the five-minute `asset.url` private. Sign in with the owning account to open `asset.board_url` on the [infinite canvas](https://www.zaikan.design/board). If a version is unavailable, ask the user for a replacement.
+
+Zaikan generates media without automatically interpreting video. The user's chosen model should work within its capabilities and permissions. If it cannot watch a clip, ask for a description or selected frames. Identify the frames actually seen and never invent motion or sound. [Example requests](./guides/mcp-guide-en.md#recover-a-job-and-open-a-specific-version) show the full recovery path.
+
+### Prompt optimization
+
+Use `optimize_prompt` with an image or video model and its corresponding scope. First send `mode=quote` and `model_id`. For a preview, pass `mode=preview`, the model, `prompt`, the quoted `expected_credits` and a unique `idempotency_key`. Confirm any charge before requesting the draft.
+
+Optional `visuals` accepts up to four thumbnails with `role`, one-based `index` and a JPEG, PNG or WebP data URL in `data`. Each side must be at most 512 pixels. Send a still from each video. See the [examples and recovery rules](./guides/mcp-guide-en.md#prompt-previews-and-task-recovery).
 
 ### Upload tool
 
 `upload_file` accepts a public HTTPS `source_url` or base64 / data URL in `data`. Use PNG, JPEG or WebP up to 10 MB. Temporary storage lasts two hours. The signed `url` is valid for five minutes. Check `maxReferenceImages`. For two images, pass `reference_images: 2` to `quote_image` or `quote_video` and `reference_images: [front.url, back.url]` to `generate_image` or `generate_video`. For a single image, `generate_image` also accepts `reference_image_url`. Do not combine the two fields.
+
+### Confirm the total
+
+Use the selected `model_id`, `quality`, `ratio`, `format` and `transparent` for image quotes. Set `reference_source=platform` for owned assets and `upload_file` URLs. If any image is a direct external link, set it to `external`. For generation, omit `reference_source` and replace the `reference_images` count with an ordered URL array.
+
+Treat `samplePrice` as an example. Quote the actual video `resolution`, `aspect_ratio`, `duration_sec` and reference inputs. For per-second billing, `unitCredits` is the rate per second. Requote after changes. Once approved, use total `credits` as `expected_credits`. Create an `idempotency_key` per job and reuse it only for identical retries.
 
 ### Task tools
 
@@ -153,23 +172,23 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
 | `remove_background` | `clean` | `image_url` | Remove image background and return a transparent PNG |
 | `clean_for_listing` | `clean` | `image_url` | Product-listing pipeline (`remove_text`, `remove_watermark`, `bg_white`, `upscale`) |
 | `canvas_clean` | `clean` | `asset_id`, `action` | Background removal, mask erase, text/watermark removal, 4x upscale, and deblur |
-| `generate_video` | `video` | quote params + `prompt` | Generate AI videos (up to 60s depending on model) with optional reference images, videos, audio, or first/last frames |
+| `generate_video` | `video` | `model_id`, `resolution`, `duration_sec`, `prompt` | Generate AI videos (up to 60s depending on model) with optional reference images, videos, audio, or first/last frames |
 | `upscale_video` | `video` | `video_url`, `resolution`, `expected_credits`, `idempotency_key` | Upscale an uploaded 3–180s MP4. Quote `tool/t09` via `quote_video`. Audio is kept by default. |
 | `clean_video_watermark` | `video` | `video_url`, `duration_sec` | Remove watermarks from authorized videos (≤30s; optional normalized `box: {x, y, w, h}`) |
 
 ## DeepSeek Harness plugin
 
-If you use DeepSeek Harness, you can also install the companion plugin directly:
+The [companion plugin](https://www.npmjs.com/package/dsh-zaikan-image) supports images, videos and an infinite canvas. Select a card to compare versions, create a branch or add a reference to your current chat draft. In the web profile, run `dsh plugin --profile web add dsh-zaikan-image@latest` and restart Harness. For ZIP installs, follow these steps.
 
-1. Download [zaikan-deepseek-harness.zip](https://zaikan.design/integrations/zaikan-deepseek-harness.zip) and unzip it.
+1. Download [zaikan-deepseek-harness.zip](https://www.zaikan.design/integrations/zaikan-deepseek-harness.zip) and unzip it.
 2. In **Plugins → Add plugin**, select the extracted `dsh-zaikan-image` directory.
-3. Save an API key with `gen` (and optionally `clean`) scope inside the plugin settings.
+3. Save a key in the plugin settings with `gen` for images, `video` for video and `clean` for cleanup as needed. Run `/zaikan-check` in the main chat. Video and infinite canvas submissions each require confirmation.
 
 ## Good to know
 
-- **Download URL expiry**: Signed result download links (`/v1/files/{assetId}?token=...`) stay valid for **5 minutes**. Save or re-host files promptly.
+- **Download links expire in five minutes.** Use the complete returned link, including the version. Use `get_asset_version` to refresh the same file while it remains available.
 - **Quote safety**: Always call `quote_image` / `quote_video` before submitting paid jobs, pass `expected_credits`, and reuse the same `idempotency_key` when retrying.
-- **Reference videos**: Must be uploaded to zaikan so duration can be verified accurately before billing.
+- Upload local MP4 references via `POST /v1/uploads/presign` and `PUT` the bytes to the returned `uploadUrl` so duration can be checked. `upload_file` handles images only.
 - **Authorized content only**: Watermark removal is strictly for media you own or have permission to edit. Please follow applicable AIGC labeling laws when publishing outputs.
 - **Protocol compatibility**: Supports MCP Streamable HTTP (`2024-11-05` / `2025-03-26` / `2025-06-18` / `2025-11-25`), single & batch JSON-RPC, `Mcp-Session-Id`, JSON/SSE responses, `GET → 405`, and `DELETE → 204`.
 
