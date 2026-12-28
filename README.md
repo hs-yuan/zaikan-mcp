@@ -122,10 +122,11 @@ curl -sS -X POST "https://api.zaikan.design/mcp/v1" \
 
 ## Zaikan MCP 1.1.0
 
-The full catalog has **24 tools** (plus `initialize` instructions, MCP `prompts/list` templates `zaikan_plan` / `zaikan_continue` / `zaikan_recover`, and `resources/read` runbooks). Use `tools/list` to discover the tools currently enabled and `list_models` to check available models. The server release is independent of the date-based protocol version negotiated in `initialize`.
+The full catalog has **24 tools** (plus `initialize` instructions, MCP `prompts/list` templates `zaikan_plan` / `zaikan_continue` / `zaikan_recover` / `zaikan_sketch_to_video`, and `resources/read` runbooks). Use `tools/list` to discover the tools currently enabled and `list_models` to check available models. The server release is independent of the date-based protocol version negotiated in `initialize`.
 
 - **Step-by-step walkthrough (EN)**: https://www.zaikan.design/en/guides/walkthrough
-- **Cross-device Handoff & Projects**: Plan multi-step drafts with `plan_creation`, save private cross-device handoffs via `save_project` (`Gen` for images, `Video` for videos), and resume them on web Studio, Infinite Canvas, DeepSeek Harness plugin (`dsh-zaikan-image` `v1.12.1`), or Agent with `list_projects` and `get_project`.
+- **Cross-device Handoff & Sketch Blocking**: Plan 1–8 multi-shot drafts (including `layout` placement/motion blocking and two-stage `sketch_to_video` flows) with `plan_creation`, save private cross-device handoffs via `save_project` (`Gen` for images, `Video` for videos), and resume them on web Studio, Infinite Canvas, DeepSeek Harness plugin (`dsh-zaikan-image` `v1.15.2`), or Agent with `list_projects` and `get_project`.
+- **Official Client Bundles** (`https://www.zaikan.design/agent`): Ready-to-install packages for [Claude Code](https://www.zaikan.design/integrations/zaikan-claude-code.zip), [Codex](https://www.zaikan.design/integrations/zaikan-codex.zip), [Agent Kit (Cursor / Copilot / VS Code)](https://www.zaikan.design/integrations/zaikan-agent-kit.zip), [Hermes Agent](https://www.zaikan.design/integrations/zaikan-hermes.zip), [WorkBuddy](https://www.zaikan.design/integrations/zaikan-workbuddy.zip), [n8n](https://www.zaikan.design/integrations/zaikan-n8n.zip), [Dify](https://www.zaikan.design/integrations/zaikan-dify.zip), and [DeepSeek Harness](https://www.zaikan.design/integrations/zaikan-deepseek-harness.zip).
 
 ### Query & planning tools
 
@@ -136,7 +137,7 @@ The full catalog has **24 tools** (plus `initialize` instructions, MCP `prompts/
 | `quote_video` | Estimate exact credit cost and billing mode (per-clip or per-second) for a video task |
 | `get_wallet_balance` | Check paid credits, trial credits, total balance, and expiry |
 | `list_recent_assets` | List recently created image/video assets (`limit`: 1–50) |
-| `plan_creation` | Pre-validate 1–8 image/video draft specs (`items`) and calculate known credit estimates without saving or charging |
+| `plan_creation` | Pre-validate 1–8 image/video draft specs (`items`, optional `layout` & `sketch_to_video`) and calculate known credit estimates without saving or charging |
 | `save_project` | Save a private cross-device handoff (`name`, optional `brief`, `items`, pinned `assets` versions) returning `studio_url` and `board_url` |
 | `list_projects` | List recent private handoff projects (`limit`, `offset`) |
 | `get_project` | Read a saved handoff project and pinned asset versions without issuing signed download links |

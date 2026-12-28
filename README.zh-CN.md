@@ -91,10 +91,11 @@ claude mcp add --transport http zaikan "https://api.zaikan.design/mcp/v1" \
 
 ## 再看 MCP 1.1.0
 
-完整目录有 **24 个工具**（支持 `initialize` 附带创作规范、`prompts/list` 提示词模板 `zaikan_plan` / `zaikan_continue` / `zaikan_recover` 及 `resources/read` 操作说明）。用 `tools/list` 查看当前开放的工具，用 `list_models` 查询可用模型。1.1.0 是服务端版本，`initialize` 中的协议版本仍使用日期。
+完整目录有 **24 个工具**（支持 `initialize` 附带创作规范、`prompts/list` 提示词模板 `zaikan_plan` / `zaikan_continue` / `zaikan_recover` / `zaikan_sketch_to_video` 及 `resources/read` 操作说明）。用 `tools/list` 查看当前开放的工具，用 `list_models` 查询可用模型。1.1.0 是服务端版本，`initialize` 中的协议版本仍使用日期。
 
 - **图文实操教程**：https://www.zaikan.design/guides/walkthrough
-- **跨端项目接力**：用 `plan_creation` 预检 1–8 份图像/视频草稿并计算已知估价；经用户同意后用 `save_project` 保存私人跨端接力（按媒体需 `gen`/`video` 权限），并在网页工作区、无限画布、DeepSeek Harness 插件（`dsh-zaikan-image` `v1.12.1`）或 Agent 端用 `list_projects`、`get_project` 接续。
+- **跨端项目接力与草图走位**：用 `plan_creation` 预检 1–8 份图像/视频草稿（含 `layout` 构图标注与两阶段 `sketch_to_video`）并计算已知估价；经用户同意后用 `save_project` 保存私人跨端接力（按媒体需 `gen`/`video` 权限），并在网页工作区、无限画布、DeepSeek Harness 插件（`dsh-zaikan-image` `v1.15.2`）或 Agent 端用 `list_projects`、`get_project` 接续。
+- **官方客户端专用包**（`https://www.zaikan.design/agent`）：提供 [Claude Code](https://www.zaikan.design/integrations/zaikan-claude-code.zip)、[Codex](https://www.zaikan.design/integrations/zaikan-codex.zip)、[Agent Kit（Cursor / Copilot / VS Code）](https://www.zaikan.design/integrations/zaikan-agent-kit.zip)、[Hermes Agent](https://www.zaikan.design/integrations/zaikan-hermes.zip)、[WorkBuddy](https://www.zaikan.design/integrations/zaikan-workbuddy.zip)、[n8n](https://www.zaikan.design/integrations/zaikan-n8n.zip)、[Dify](https://www.zaikan.design/integrations/zaikan-dify.zip) 与 [DeepSeek Harness](https://www.zaikan.design/integrations/zaikan-deepseek-harness.zip) 开箱即用压缩包。
 
 ### 查询与规划工具
 
@@ -105,7 +106,7 @@ claude mcp add --transport http zaikan "https://api.zaikan.design/mcp/v1" \
 | `quote_video` | 按模型、分辨率、时长和参考素材查询视频报价（按条或按秒） |
 | `get_wallet_balance` | 查询充值点数、体验点、总余额和到期时间 |
 | `list_recent_assets` | 列出最近生成的图片/视频资产（`limit`: 1–50） |
-| `plan_creation` | 预检 1–8 份图像/视频草稿（`items`）并计算已知点数估价，不保存也不扣点 |
+| `plan_creation` | 预检 1–8 份图像/视频草稿（`items`，可选 `layout` 与 `sketch_to_video`）并计算已知点数估价，不保存也不扣点 |
 | `save_project` | 新增私人跨端接力记录（`name`、可选 `brief`、`items` 与指定素材版本 `assets`），返回 `studio_url` 和 `board_url` |
 | `list_projects` | 获取最近的跨端接力项目列表（`limit`、`offset`） |
 | `get_project` | 读取原接力项目内容与指定素材版本（不签发临时下载链接） |
