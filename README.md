@@ -1,6 +1,7 @@
 # zaikan-mcp
 
 [![zaikan MCP connector](https://glama.ai/mcp/connectors/io.github.hs-yuan/zaikan-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.hs-yuan/zaikan-mcp)
+[![hs-yuan/zaikan-mcp MCP server](https://glama.ai/mcp/servers/hs-yuan/zaikan-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hs-yuan/zaikan-mcp)
 
 Remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for **pay-as-you-go AI image generation, image editing, background/watermark removal, and video generation** — no monthly subscription required.
 
